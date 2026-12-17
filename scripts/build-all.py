@@ -84,9 +84,9 @@ def update_config(file, str):
 def scan_configs():
     """Get the full list of defconfigs appropriate for this tree."""
     names = {}
-    # millet3g-only tree: evolution + stock defconfigs
+    # millet3g-only tree: millet3g + stock defconfigs
     arch_pats = (
-        r'evolution_*_defconfig',
+        r'millet3g*_defconfig',
         r'msm8226-sec*_defconfig',
         )
     for p in arch_pats:

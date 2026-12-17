@@ -13,7 +13,7 @@ Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 3G (millet3g), used by the Evo
 
 This repository contains a Linux 3.4.113 kernel tree derived from the Samsung/Qualcomm MSM8226 (Snapdragon 400) platform sources, trimmed and tuned for the `millet3g` device (SM-T331). It provides:
 
-- Three ARM defconfigs: `evolution_millet3g_defconfig` (normal image), `evolution_millet3g_recovery_defconfig` (recovery image), and `msm8226-sec_millet3g_defconfig`.
+- Three ARM defconfigs: `millet3g_defconfig` (normal image), `millet3g_recovery_defconfig` (recovery image), and `msm8226-sec_millet3g_defconfig`.
 - Device-tree sources for five board revisions (`msm8226-sec-millet3geur-r02` through `r06`) under `arch/arm/boot/dts/msm8226/`.
 - MSM8226 machine support including `board-millet-gpiomux.c` pin-mux configuration for millet3g.
 - Two build paths: a standalone script (`build_kernel.sh`) for direct kernel builds, and `AndroidKernel.mk` for builds inside an Android source tree.
@@ -50,7 +50,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file | defconfig | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | -------- | --------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| millet3g / SM-T331 (Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (five SKU revisions r02–r06) | `arch/arm/configs/evolution_millet3g_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
+| millet3g / SM-T331 (Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (five SKU revisions r02–r06) | `arch/arm/configs/millet3g_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Requirements for a standalone build: an ARM cross toolchain (`arm-linux-androide
 # Standalone build (from repository root):
 ./build_kernel.sh
 # or manually:
-make ARCH=arm O=output evolution_millet3g_defconfig
+make ARCH=arm O=output millet3g_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -138,7 +138,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 يحتوي هذا المستودع على شجرة نواة Linux 3.4.113 مشتقة من مصادر منصة Samsung/Qualcomm MSM8226 (‏Snapdragon 400‏)، ومقتطعة ومضبوطة لجهاز `millet3g` (‏SM-T331‏). ويوفّر:
 
-- ثلاثة defconfig لمعمارية ARM: `evolution_millet3g_defconfig` (‏الصورة العادية)، و`evolution_millet3g_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_millet3g_defconfig`.
+- ثلاثة defconfig لمعمارية ARM: `millet3g_defconfig` (‏الصورة العادية)، و`millet3g_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_millet3g_defconfig`.
 - مصادر شجرة الأجهزة لخمسة إصدارات لوحة (`msm8226-sec-millet3geur-r02` إلى `r06`) تحت `arch/arm/boot/dts/msm8226/`.
 - دعم منصة MSM8226 بما فيه `board-millet-gpiomux.c` لتكوين الأطراف (pin-mux) الخاص بـ millet3g.
 - مسارا بناء: سكربت مستقل (`build_kernel.sh`) لبناء النواة مباشرة، و`AndroidKernel.mk` للبناء داخل شجرة مصدر أندرويد.
@@ -184,7 +184,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS | defconfig | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ------- | --------- | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| millet3g / SM-T331 (‏Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (‏خمسة إصدارات SKU‏ r02–r06) | `arch/arm/configs/evolution_millet3g_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| millet3g / SM-T331 (‏Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (‏خمسة إصدارات SKU‏ r02–r06) | `arch/arm/configs/millet3g_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -194,7 +194,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 # بناء مستقل (من جذر المستودع):
 ./build_kernel.sh
 # أو يدويًا:
-make ARCH=arm O=output evolution_millet3g_defconfig
+make ARCH=arm O=output millet3g_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
