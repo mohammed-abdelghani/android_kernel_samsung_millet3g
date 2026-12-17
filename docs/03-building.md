@@ -57,7 +57,7 @@ Each printed `configuration written to .config` and exited 0.
 
 ## Building inside an Android tree
 
-When the kernel repository sits at `kernel/` in a Evolution X tree, `device/samsung/millet3g/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `millet3g_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
+When the kernel repository sits at `kernel/` in an Android tree, `device/samsung/millet3g/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `millet3g_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
 
 ## CI
 
@@ -132,7 +132,7 @@ make ARCH=arm O=output millet3g_recovery_defconfig
 
 ## البناء داخل شجرة أندرويد
 
-عندما يقع مستودع النواة في `kernel/` داخل شجرة Evolution X، يشير `BoardConfig.mk` الخاص بالجهاز إلى `millet3g_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
+عندما يقع مستودع النواة في `kernel/` داخل شجرة Android، يشير `BoardConfig.mk` الخاص بالجهاز إلى `millet3g_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
 
 ## التكامل المستمر (CI)
 
