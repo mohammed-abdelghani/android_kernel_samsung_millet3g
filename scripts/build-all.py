@@ -87,7 +87,7 @@ def scan_configs():
     # millet3g-only tree: evolution + stock defconfigs
     arch_pats = (
         r'evolution_*_defconfig',
-        r'msm8226-sec_defconfig',
+        r'msm8226-sec*_defconfig',
         )
     for p in arch_pats:
         for n in glob.glob('arch/arm/configs/' + p):
