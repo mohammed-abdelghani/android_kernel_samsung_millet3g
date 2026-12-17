@@ -19,25 +19,24 @@
  */
  
 /dts-v1/;
-/include/ "apq8026-v2.dtsi"
-/include/ "msm8226-sec-milletwifieur-r03.dtsi"
+/include/ "msm8226-v2.dtsi"
+/include/ "msm8226-sec-millet3geur-r05.dtsi"
 
 / {
-	model = "[MILLET-WIFI] Rev-03-MTP-v2";
-	compatible = "qcom,apq8026-mtp", "qcom,apq8026", "qcom,mtp";
-	qcom,msm-id = <0xC708FF01 7 0x20000>;
+	model = "[MILLET-3G-EUR-OPEN] Rev-05-MTP-v2";
+	compatible = "qcom,msm8226-mtp", "qcom,msm8226", "qcom,mtp";
+	qcom,msm-id = <0x9108FF01 5 0x20000>,
+		      <0x9E08FF01 5 0x20000>,
+		      <0x9F08FF01 5 0x20000>,
+		      <0xC608FF01 5 0x20000>,
+		      <0xC708FF01 5 0x20000>,
+		      <0xCD08FF01 5 0x20000>;
 };
 
 /{
         spi0{
         status = "disable";
         };
-
-        i2c@22 {
-                mc96fr332@50 {
-			mc96fr332,irda_led_en = <&msmgpio 116 0x00>;
-		};
-	};
 };
 
 &soc {

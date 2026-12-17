@@ -10,16 +10,24 @@
  * GNU General Public License for more details.
  */
 
+/include/ "dsi_panel_sdc_wxga_video.dtsi"
 /include/ "msm8226-camera-sensor-mtp-millet_eur-r02.dtsi"
-/include/ "msm8226-mc96irda.dtsi"
 /include/ "dsi_panel_sdc_wxga_video.dtsi"
 
 &soc {
 	serial@f991f000 {
 		status = "ok";
 	};
-/*# CONFIG_SND_SOC_MAX98504*/
-		qcom,msm-dai-mi2s {
+
+	samsung,vibrator{
+		compatible = "vibrator";
+		samsung,motor-en = <&pm8226_gpios 5 0>;
+		samsung,is_pmic_vib_en = <1>;
+		status = "ok";
+	};
+
+	 /*CONFIG_SND_SOC_MAX98504*/
+	qcom,msm-dai-mi2s {
 			compatible = "qcom,msm-dai-mi2s";
 			qcom,msm-dai-q6-mi2s-tert {
 			compatible = "qcom,msm-dai-q6-mi2s";
@@ -39,29 +47,11 @@
 			vcc_i2c-supply = <&pm8226_l6>;
 			max98504,i2c-pull-up;
 		};
-	};// CONFIG_SND_SOC_MAX98504
+	};	/*CONFIG_SND_SOC_MAX98504*/
 	
-	 /*
-	i2c@f9925000 {
-		sec-nfc@27 {
-			compatible = "sec-nfc";
-			reg = <0x27>;
-			interrupt-parent = <&msmgpio>;
-			interrupts = <21 0>;
-			vdd_nfc-supply = <&pm8226_l6>;
-			sec-nfc,en-gpio = <&msmgpio 36 0x1>;
-			sec-nfc,wake-gpio = <&msmgpio 20 0x00>;
-		};
-	};*/
-
+	 
 	i2c@f9925000 { /* BLSP1 QUP2 */
-/*	i2c@75 {
-		cell-index = <75>;
-		compatible = "i2c-gpio";
-		gpios = <&msmgpio 20 0 
-			&msmgpio 21 0>;*/
-
-	backlight_lp8556@2C {
+		backlight_lp8556@2C {
 			compatible = "backlight_lp8556";
 			reg = <0x2C>;
 			interrupt-parent = <&msmgpio>;
@@ -69,9 +59,9 @@
 		};
 	};
 
-	i2c@15{ /*SM5502 MUIC Chip node*/
+	i2c@15{ /*SM5502 MUIC Chip node */
 		/*Driver file: drivers/misc/sm5502.c*/
-		/* CONFIG_SM5502_MUIC*/
+		/*CONFIG_SM5502_MUIC*/
                 cell-index = <15>;
                 compatible = "i2c-gpio";
                 gpios = <&msmgpio 14 0  /*SDA*/
@@ -125,15 +115,14 @@
 			status = "okay";
 		};
 	};
+
 	i2c@24 {
                 cell-index = <24>;
                 compatible = "i2c-gpio";
                 gpios = <&msmgpio 20 0 /* sda */
-                                &msmgpio 21 0 /* scl */
-                >;
-
+                         &msmgpio 21 0 /* scl */
+	               		 >;
                 i2c-gpio,delay-us = <4>;
-
                 lp8556_backlight@2C {
                                 compatible = "lp8556,backlight-control";
                                 reg = <0x2C>;
@@ -141,6 +130,19 @@
                                 lp8556,sda-gpio = <&msmgpio 20 0x00>;
                 };
         };
+
+	i2c@33{
+		cell-index = <33>;
+		compatible = "i2c-gpio";
+		gpios = <&msmgpio 0 0
+			&msmgpio 1 0>;
+	sx9500-i2c@28 {
+			compatible = "sx9500-i2c";
+			reg = <0x28>;
+			interrupt-parent = <&msmgpio>;
+			sx9500-i2c,nirq-gpio = <&msmgpio 66 0x00>;
+		};
+	};
 
 	i2c@f9924000 { /* BLSP1 QUP2 */
 		compatible = "qcom,i2c-qup";
@@ -151,8 +153,6 @@
 			reg = <0x1D>;
 			interrupt-parent = <&msmgpio>;
 			interrupts = <54 0>;
-			stm,scl = <&msmgpio 7 0>;
-			stm,sda = <&msmgpio 6 0>;
 			stm,irq_gpio = <&msmgpio 54 0x00>;
 			stm,reg_vdd = "8226_l19";
 			stm,reg_vio = "8226_lvs1";
@@ -191,6 +191,7 @@
 				melfas,key1 = <254>;
 		};
 	};
+
 	gpio_keys {
 		compatible = "gpio-keys";
 		input-name = "gpio-keys";
@@ -235,24 +236,11 @@
 			debounce-interval = <15>;
 		};
 	};
+
 	alps {
 			compatible = "alps-input";
 	};
-
-	spi@f9923000 {
-		ethernet-switch@3 {
-			compatible = "micrel,ks8851";
-			reg = <3>;
-			interrupt-parent = <&msmgpio>;
-			interrupts = <115 0x8>;
-			spi-max-frequency = <4800000>;
-			rst-gpio = <&msmgpio 114 0>;
-			vdd-io-supply = <&pm8226_lvs1>;
-			vdd-phy-supply = <&pm8226_lvs1>;
-			status = "disable";
-		};
-	};
-
+	
 	sound {
 		qcom,audio-routing =
 			"RX_BIAS", "MCLK",
@@ -366,13 +354,6 @@
 			battery,full_check_current_1st = <223 0 223 223 223 223 223 223 0 223 223 223 223 0 223 223 223 223 223 223 223 0 0>;
 			battery,full_check_current_2nd = <2400 0 2400 2400 2400 2400 2400 2400 0 2400 2400 2400 2400 0 2400 2400 2400 2400 2400 2400 2400 0 0>;
 		};
-	};
-
-	memory_hole: qcom,msm-mem-hole {
-		     compatible = "qcom,msm-mem-hole";
-		     qcom,memblock-remove = <0x08400000 0x2000000
-					     0x0cb00000 0x2b00000 /* Increase TZ apps region to 6MB (SR #0133393) + 1MB reserved for TIMA logging at 0xd100000 */
-					     0x0fa00000 0x500000>; /* Address and Size of Hole */
 	};
 };
 
@@ -712,7 +693,7 @@
 
 &slim_msm {
 	tapan_codec {
-		qcom,cdc-micbias1-ext-cap;
+		/*qcom,cdc-micbias1-ext-cap;*/
 		qcom,cdc-micbias-cfilt1-mv = <2800>;
 		qcom,cdc-micbias-cfilt2-mv = <2800>;
 		qcom,cdc-micbias-cfilt3-mv = <2800>;

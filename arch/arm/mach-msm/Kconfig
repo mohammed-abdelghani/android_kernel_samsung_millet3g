@@ -739,7 +739,20 @@ config MACH_MILLETWIFIUS_OPEN
         help
          MSM8226 Model Millet Wifi US Open Tab specific changes for differentiating
          it with the other models on the same MSM8x26 chipset.
-	 
+
+config MACH_MILLET3G_EUR
+	bool "MILLET 3G EUR TAB"
+        default n
+        help
+         MSM8226 MODEL MILLET 3G EUR TAB Specific changes for differentiating
+         it with the other models on the same MSM8x26 chipset.
+
+config MACH_MILLET3G_CHN_OPEN
+	bool "MILLET 3G CHN OPEN TAB"
+        default n
+        help
+         MSM8226 MODEL MILLET 3G CHN OPEN TAB Specific changes for differentiating
+         it with the other models on the same MSM8x26 chipset.
 
 config SAMSUNG_PRODUCT_SHIP
 	bool "set up for product shipping"
